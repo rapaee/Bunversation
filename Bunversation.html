@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bun!versation</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#DDECF1;--card:#fff;--cream:#F3EEB6;--lime:#D4DB74;--green:#9ABF17;--sage:#84BF93;--mint:#AED9C5;--ink:#2f4a3a;--soft:#5f7a6a;--line:#cfe3d6;--pink:#f9c9d3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2b27;--card:#27382f;--cream:#3b3f24;--ink:#eef5e6;--soft:#b5cdbb;--line:#3d5547;--pink:#6b4650}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.55;min-height:100vh}
+h1,h2,h3,.f{font-family:'Fredoka','Nunito',system-ui,sans-serif;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0}
+header svg{width:58px;height:58px;flex:none}
+.logo{font-size:2rem;font-weight:600;color:var(--green)}
+.logo b{color:var(--sage)}
+.tag{color:var(--soft);font-size:.9rem}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{font:600 .95rem 'Fredoka',system-ui,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{background:var(--green);border-color:var(--green);color:#fff}
+section{display:none;animation:pop .35s}
+section.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 4px 0 var(--line)}
+.hero{background:linear-gradient(135deg,var(--cream),var(--mint));display:flex;gap:16px;align-items:center}
+.hero svg{width:96px;height:96px;flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.hero h2{color:#2f4a3a}.hero p{color:#2f4a3a;margin:.3rem 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;text-align:center}}
+h2{font-size:1.5rem;margin-bottom:8px}h3{font-size:1.15rem;margin-bottom:8px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;padding-left:38px;position:relative;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#2f4a3a;font:600 .9rem 'Fredoka',sans-serif;display:grid;place-items:center}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:4px 0 10px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)}
+.btn{font:600 1rem 'Fredoka',sans-serif;border:0;background:var(--green);color:#fff;padding:10px 20px;border-radius:99px;cursor:pointer;box-shadow:0 3px 0 #6f9210;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:var(--sage);box-shadow:0 3px 0 #62997a}
+.btn.ghost{background:var(--cream);color:var(--ink);box-shadow:0 3px 0 var(--lime)}
+.drop{border:3px dashed var(--sage);border-radius:18px;padding:18px;text-align:center;background:var(--bg);cursor:pointer;display:block}
+.drop:hover{background:var(--cream)}
+video{width:100%;border-radius:14px;margin-top:10px;background:#000}
+.entry{background:var(--bg);border-radius:14px;padding:12px;margin-bottom:10px;position:relative}
+.entry small{color:var(--soft)}
+.entry p{margin:.3rem 0 0;white-space:pre-wrap}
+.entry .x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:1.1rem}
+.pill{display:inline-block;background:var(--mint);color:#2f4a3a;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.prompt{background:var(--cream);border-radius:14px;padding:12px;margin:8px 0;font-size:.92rem;cursor:pointer;color:var(--ink)}
+.prompt:hover{outline:2px solid var(--lime)}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tip{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line);cursor:pointer;border:2px solid transparent;transition:.2s}
+.tip:hover{transform:translateY(-3px)}
+.tip.done{border-color:var(--green);background:var(--cream)}
+.tip .em{font-size:1.8rem}
+.tip h3{margin:4px 0}
+.tip p{margin:0;color:var(--soft);font-size:.92rem}
+.tip.done h3::after{content:" ✓";color:var(--green)}
+.big{font:600 4rem 'Fredoka',sans-serif;color:var(--green);line-height:1}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.d{width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:.75rem;color:var(--soft);font-weight:700}
+.d.hit{background:var(--green);color:#fff}
+.d.today{outline:3px solid var(--lime)}
+.center{text-align:center}
+.ring{position:relative;width:240px;height:240px;margin:8px auto}
+.ring svg.r{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{font:600 3rem 'Fredoka',sans-serif}
+.ring .in svg{width:56px;height:56px}
+.modes{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.modes button{font:600 .9rem 'Fredoka',sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer}
+.modes button.on{background:var(--lime);border-color:var(--lime);color:#2f4a3a}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--green);color:#fff;padding:12px 20px;border-radius:99px;font:600 1rem 'Fredoka',sans-serif;transition:.3s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:var(--soft);padding:16px;font-size:.85rem}
+.hide{display:none!important}
+.wrap{position:relative;z-index:1}
+.card{transition:transform .25s}.card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.logo{display:inline-block;cursor:default}.logo:hover{animation:wob .5s}@keyframes wob{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl span{position:absolute;bottom:-50px;font-size:1.6rem;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+.cf{position:fixed;top:-30px;font-size:1.6rem;z-index:20;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.pal{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:flex-end;gap:6px}
+.pal svg{width:64px;height:64px;cursor:pointer;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.pal svg.hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-28px) rotate(-8deg)}60%{transform:translateY(0) scaleY(.88)}}
+.bub{background:var(--card);color:var(--ink);border:2px solid var(--green);border-radius:16px 16px 4px 16px;padding:6px 12px;font:600 .85rem 'Fredoka',sans-serif;max-width:170px}
+.vbox{background:var(--cream);border-radius:16px;padding:12px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.fl{display:none}}
+.tip{position:relative;overflow:hidden;border-top:8px solid var(--c,var(--lime))}
+.tip .more{display:none;margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.tip.open .more{display:block;animation:pop .3s}
+.tip .more p{color:var(--ink);margin:2px 0 10px}
+.tip .rd{font:600 .85rem 'Fredoka',sans-serif;color:var(--green);margin-top:10px}
+.tip.open{border-color:var(--c)}
+#tipbox{border:0;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+#tipbox .btn{margin-top:10px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:10px 0}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--bg);border-radius:16px;padding:12px;text-align:center;font-size:.8rem;color:var(--soft)}
+.stat b{display:block;font:600 1.5rem 'Fredoka',sans-serif;color:var(--green)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:160px;margin:16px 0 6px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--soft);font-weight:700;gap:3px}
+.bar i{display:block;width:100%;max-width:46px;border-radius:12px 12px 4px 4px;background:var(--sage);transition:height .6s}
+.bar.today i{background:var(--green)}
+.bar.today{color:var(--ink)}
+.ins{background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 14px;margin:8px 0 14px;font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bun" viewBox="0 0 100 100">
+<ellipse cx="34" cy="22" rx="9" ry="22" fill="#fff" stroke="#9ABF17" stroke-width="2.5"/>
+<ellipse cx="66" cy="22" rx="9" ry="22" fill="#fff" stroke="#9ABF17" stroke-width="2.5"/>
+<ellipse cx="34" cy="24" rx="4.5" ry="15" fill="#f9c9d3"/>
+<ellipse cx="66" cy="24" rx="4.5" ry="15" fill="#f9c9d3"/>
+<ellipse cx="50" cy="66" rx="34" ry="29" fill="#fff" stroke="#9ABF17" stroke-width="2.5"/>
+<ellipse cx="37" cy="64" rx="9" ry="10.5" fill="#2f4a3a"/>
+<ellipse cx="63" cy="64" rx="9" ry="10.5" fill="#2f4a3a"/>
+<circle cx="40" cy="60" r="3.8" fill="#fff"/><circle cx="66" cy="60" r="3.8" fill="#fff"/>
+<circle cx="35" cy="68" r="1.8" fill="#fff"/><circle cx="61" cy="68" r="1.8" fill="#fff"/>
+<ellipse cx="24" cy="76" rx="6" ry="4" fill="#f9c9d3" opacity=".85"/>
+<ellipse cx="76" cy="76" rx="6" ry="4" fill="#f9c9d3" opacity=".85"/>
+<path d="M47 75 q3 3 6 0" fill="none" stroke="#2f4a3a" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="50" cy="72" rx="2.4" ry="1.8" fill="#f4a3b4"/>
+</symbol></defs></svg>
+
+<div class="wrap">
+<header>
+<svg><use href="#bun"/></svg>
+<div><div class="logo">Bun<b>!</b>versation</div><div class="tag">Belajar Bahasa Inggris pelan-pelan, hangat, dan menyenangkan</div></div>
+</header>
+<nav id="nav">
+<button data-t="home" class="on">🏠 Beranda</button>
+<button data-t="ai">🎤 Latihan AI</button>
+<button data-t="tips">💡 Tips Speaking</button>
+<button data-t="streak">🔥 Streak</button>
+<button data-t="pomo">⏱️ Pomodoro</button>
+<button data-t="diary">📓 Diary</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="on">
+<div class="card hero"><svg><use href="#bun"/></svg><div><h2>Hai, selamat datang di Bun!versation 🥕</h2><p>Tempat santai untuk melatih Bahasa Inggrismu. Tidak perlu sempurna, yang penting hop terus setiap hari!</p></div></div>
+<div class="grid">
+<div class="card"><h3>🎯 Mulai dari mana?</h3><ol class="steps"><li>Atur timer di <b>Pomodoro</b> dan belajar 25 menit.</li><li>Latihan bicara bareng AI di <b>Latihan AI</b>.</li><li>Centang <b>Streak</b> hari ini.</li><li>Tulis apa yang kamu pelajari di <b>Diary</b>.</li></ol></div>
+<div class="card center"><h3>✨ Kata semangat hari ini</h3><p id="quote" class="f" style="font-size:1.2rem;margin:14px 0"></p><button class="btn ghost" id="q2">Kutipan lain</button></div>
+</div>
+<div class="grid">
+<div class="card center"><div class="tag">Streak kamu</div><div class="big" id="hs">0</div><div class="tag">hari berturut-turut</div></div>
+<div class="card center"><div class="tag">Sesi fokus hari ini</div><div class="big" id="hp">0</div><div class="tag">pomodoro selesai</div></div>
+</div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+<div class="card"><h2>🎤 Panduan latihan speaking dengan AI</h2>
+<ol class="steps">
+<li>Pilih AI favoritmu (ChatGPT, Claude, Gemini, dll.) lalu aktifkan mode suara atau chat.</li>
+<li>Beri tahu levelmu dan topiknya, misalnya: <i>“Act as my friendly English tutor.”</i></li>
+<li>Bicara 2 sampai 5 menit, lalu minta koreksi: grammar, pelafalan, dan kosakata yang lebih natural.</li>
+<li>Rekam dirimu, upload di bawah, dan bandingkan perkembanganmu tiap minggu.</li></ol>
+<div class="tag" style="margin-top:10px">Klik prompt untuk menyalin:</div>
+<div class="prompt" data-c>Act as a friendly English tutor. Let’s have a 5-minute conversation about my daily routine. Correct my mistakes gently after each answer and suggest a more natural way to say it.</div>
+<div class="prompt" data-c>I’m a beginner. Ask me one simple question at a time, wait for my answer, then give feedback on grammar and pronunciation.</div>
+</div>
+<div class="grid">
+<div class="card"><h3>📹 Upload video latihan</h3>
+<label class="drop"><input type="file" id="vf" accept="video/*" hidden><div style="font-size:2rem">🐰📤</div><b>Klik untuk memilih video</b><div class="tag">Video hanya tampil di perangkatmu dan tidak diunggah ke server.</div></label>
+<video id="vp" controls hidden></video>
+<div id="vn" class="tag"></div>
+<div id="vw" class="vbox hide"><b class="f">🐰 Video ini latihan pakai apa?</b>
+<input id="vt" placeholder="Nama web / AI / aplikasi, mis. ChatGPT Voice, ELSA Speak">
+<span id="vb" class="pill hide"></span></div></div>
+<div class="card"><h3>💬 Pengalamanku memakai AI</h3>
+<select id="ea"><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Lainnya</option></select>
+<input id="eo" class="hide" placeholder="Nama AI lainnya, mis. Copilot, ELSA Speak...">
+<select id="er"><option value="5">⭐⭐⭐⭐⭐ Sangat membantu</option><option value="4">⭐⭐⭐⭐ Bagus</option><option value="3">⭐⭐⭐ Lumayan</option><option value="2">⭐⭐ Kurang</option></select>
+<textarea id="et" placeholder="Ceritakan pengalamanmu latihan speaking dengan AI ini..."></textarea>
+<button class="btn" id="eb">Simpan pengalaman</button>
+<div id="el" style="margin-top:12px"></div></div>
+</div>
+<div class="card"><h3>📚 Tutorial memakai AI (buatanmu)</h3>
+<div class="row"><div><input id="tt" placeholder="Judul tutorial, mis. Latihan wawancara kerja"></div><div><select id="ta"><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Lainnya</option></select><input id="to" class="hide" placeholder="Nama AI lainnya"></div></div>
+<textarea id="tb" placeholder="Tulis langkah-langkahnya di sini (satu langkah per baris)..."></textarea>
+<button class="btn alt" id="tbtn">Tambah tutorial</button>
+<div id="tl" style="margin-top:12px"></div></div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+<div class="card hero"><svg><use href="#bun"/></svg><div><h2>💡 Tips meningkatkan speaking</h2><p>Klik kartu untuk membaca artikel lengkapnya.</p><button class="btn ghost" id="rt" style="margin-top:10px">🎲 Tips acak</button></div></div>
+<div id="tipbox" class="card" style="display:none"></div>
+<div class="tips" id="tg"></div>
+</section>
+
+<!-- STREAK -->
+<section id="streak">
+<div class="card center"><svg width="90" height="90" style="animation:bob 3s ease-in-out infinite"><use href="#bun"/></svg>
+<div class="big" id="sn">0</div><div class="f" style="font-size:1.2rem">hari berturut-turut 🔥</div>
+<div class="tag" id="sb" style="margin:6px 0 14px"></div>
+<button class="btn" id="sbtn">🥕 Aku belajar hari ini!</button>
+<div class="days" id="sd" style="justify-content:center"></div>
+<div class="tag">Rekor terpanjang: <b id="sl">0</b> hari • Total hari belajar: <b id="st">0</b></div></div>
+</section>
+
+<!-- POMO -->
+<section id="pomo">
+<div class="card center"><div class="modes" id="pm"></div>
+<div class="ring"><svg class="r" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--bg)" stroke-width="8"/><circle id="pc" cx="50" cy="50" r="44" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+<div class="in"><svg><use href="#bun"/></svg><div class="time" id="pt">25:00</div></div></div>
+<div class="tag" id="ps">Siap fokus?</div>
+<div class="btns"><button class="btn" id="pgo">▶ Mulai</button><button class="btn ghost" id="prs">↺ Reset</button></div>
+<div class="tag" style="margin-top:14px">Sesi selesai hari ini: <b id="pn">0</b> 🍅</div></div>
+<div class="card"><h3>💾 Simpan sesi pembelajaran</h3>
+<div class="tag" style="margin-bottom:8px">Menit fokus yang belum disimpan: <b id="xp">0</b> menit (terkumpul otomatis dari pomodoro, boleh kamu ubah)</div>
+<div class="row"><div><input id="xn" placeholder="Nama sesi (kosong = Sesi 1, 2, ...)"></div><div><input id="xm" type="number" min="1" max="600" placeholder="Lama belajar (menit)"></div></div>
+<input id="xk" placeholder="Belajar apa? (opsional, mis. Speaking, Vocabulary)">
+<button class="btn alt" id="xs">💾 Simpan sesi</button></div>
+<div class="card"><h3>📊 Statistik belajar</h3>
+<div class="stats"><div class="stat"><b id="xt">0 m</b>Total belajar</div><div class="stat"><b id="xd">0 m</b>Hari ini</div><div class="stat"><b id="xa">0 m</b>Rata-rata per hari belajar</div><div class="stat"><b id="xb">-</b>Hari terbaik minggu ini</div></div>
+<div class="f" style="margin-top:6px">7 hari terakhir (menit)</div>
+<div class="chart" id="xc"></div>
+<div class="ins" id="xi"></div>
+<h3>📚 Sesi tersimpan</h3><div id="xl"></div></div>
+</section>
+
+<!-- DIARY -->
+<section id="diary">
+<div class="card"><h2>📓 Diary belajarku</h2>
+<div class="row"><div><input type="date" id="dd"></div><div><select id="dm"><option>😊 Semangat</option><option>😌 Santai</option><option>😅 Susah tapi lanjut</option><option>😴 Capek</option><option>🤩 Bangga</option></select></div></div>
+<input id="dh" placeholder="Hari ini belajar apa? (judul singkat)">
+<textarea id="dt" placeholder="Kosakata baru, kesalahan yang kamu pelajari, atau perasaanmu hari ini..."></textarea>
+<button class="btn" id="db">Simpan catatan</button></div>
+<div id="dl"></div>
+</section>
+<footer>Dibuat dengan 💚 dan sebuah kelinci putih • Bun!versation</footer>
+</div>
+<div class="fl" id="fl" aria-hidden="true"></div>
+<div class="pal"><div class="bub" id="bub">Hai! Klik aku 🐰</div><svg id="mas"><use href="#bun"/></svg></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),mem={};
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]??d)}catch(e){return mem[k]??d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+/* nav */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));scrollTo({top:0,behavior:'smooth'});if(t==='home')home()}
+
+/* quotes */
+const Q=['Satu kalimat hari ini lebih baik daripada nol.','Salah itu tanda kamu sedang berani mencoba.','Hop pelan-pelan, yang penting sampai.','Bicara dulu, sempurnakan nanti.','Kelinci kecil pun bisa melompat jauh kalau rutin latihan.'];
+let qi=0;function quote(){$('quote').textContent='“'+Q[qi++%Q.length]+'”'}$('q2').onclick=quote;qi=Math.floor(Math.random()*Q.length);quote();
+
+/* AI */
+document.querySelectorAll('[data-c]').forEach(p=>p.onclick=()=>{try{navigator.clipboard.writeText(p.textContent).then(()=>toast('Prompt disalin 📋'),()=>toast('Salin manual ya 🐰'))}catch(e){toast('Salin manual ya 🐰')}});
+$('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$('vp');v.src=URL.createObjectURL(f);v.hidden=false;$('vn').textContent='🎬 '+f.name;$('vw').classList.remove('hide');confetti();toast('Video siap diputar! Isi nama tempat belajarnya ya 🎉')};
+$('vt').oninput=()=>{const x=$('vt').value.trim();$('vb').textContent='📍 Belajar lewat: '+x;$('vb').classList.toggle('hide',!x)};
+const aiName=(s,o)=>s.value==='Lainnya'?(o.value.trim()||'Lainnya'):s.value;
+$('ea').onchange=()=>$('eo').classList.toggle('hide',$('ea').value!=='Lainnya');
+$('ta').onchange=()=>$('to').classList.toggle('hide',$('ta').value!=='Lainnya');
+function list(key,box,build){const a=S.get(key,[]);box.replaceChildren();if(!a.length){box.append(el('div','tag','Belum ada catatan. Yuk mulai! 🐰'));return}
+a.forEach((x,i)=>{const e=el('div','entry');build(e,x);const b=el('button','x','✕');b.title='Hapus';b.onclick=()=>{a.splice(i,1);S.set(key,a);list(key,box,build);if(key==='diary')home();if(key==='ses')xr()};e.append(b);box.append(e)})}
+const bExp=(e,x)=>{const p=el('span','pill',x.ai+' • '+'⭐'.repeat(+x.r));e.append(p,el('p','',x.t),el('small','',x.d))};
+const bTut=(e,x)=>{e.append(el('b','f',x.t),document.createTextNode(' '),el('span','pill',x.ai));const o=el('ol','steps');o.style.marginTop='8px';x.s.forEach(s=>o.append(el('li','',s)));e.append(o)};
+$('eb').onclick=()=>{const t=$('et').value.trim();if(!t)return toast('Tulis dulu pengalamanmu ✍️');const a=S.get('exp',[]);a.unshift({ai:aiName($('ea'),$('eo')),r:$('er').value,t,d:new Date().toLocaleDateString('id-ID')});S.set('exp',a);$('et').value=$('eo').value='';list('exp',$('el'),bExp);confetti();toast('Pengalaman tersimpan 💚')};
+$('tbtn').onclick=()=>{const t=$('tt').value.trim(),s=$('tb').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!t||!s.length)return toast('Isi judul dan langkahnya ya');const a=S.get('tut',[]);a.unshift({t,ai:aiName($('ta'),$('to')),s});S.set('tut',a);$('tt').value=$('tb').value=$('to').value='';list('tut',$('tl'),bTut);toast('Tutorial ditambahkan 📚')};
+list('exp',$('el'),bExp);list('tut',$('tl'),bTut);
+
+/* tips */
+const T=[['🗣️','Shadowing','Dengarkan video pendek, lalu tirukan intonasi dan kecepatannya sesaat setelah pembicara.'],['🪞','Bicara di depan cermin','Ceritakan harimu 2 menit. Lihat ekspresi dan jangan berhenti walau salah.'],['🎙️','Rekam dan dengar ulang','Rekam suaramu tiap minggu. Kamu akan kaget betapa banyak kemajuannya.'],['🧩','Belajar frasa, bukan kata','Hafalkan “I’m looking forward to…” daripada kata “forward” saja.'],['💭','Berpikir dalam Bahasa Inggris','Narasikan kegiatanmu dalam hati: “I’m making tea now.”'],['🎬','Nonton dengan subtitle Inggris','Pilih serial favorit, catat 3 ungkapan baru tiap episode.'],['🤝','Cari teman bicara','Ikut komunitas, language exchange, atau latihan bersama AI setiap hari.'],['🐢','Bicara pelan dan jelas','Kejelasan lebih penting daripada kecepatan. Jeda itu wajar!'],['🎉','Rayakan kemajuan kecil','Satu kalimat baru juga prestasi. Beri dirimu hadiah wortel 🥕']];
+const C=['#D4DB74','#84BF93','#AED9C5','#F3EEB6','#9ABF17','#DDECF1'];
+const A=[[`Shadowing melatih telinga dan mulut sekaligus. Kamu meniru ritme, tekanan kata, dan intonasi penutur asli, bukan hanya mengingat kosakata.`,`Pilih video atau podcast pendek 1 sampai 2 menit. Putar satu kalimat, jeda, lalu ucapkan persis seperti yang kamu dengar. Ulangi sampai terasa mirip.`,`Dengar: “I’m actually pretty excited about it.” Tirukan dengan nada naik di kata “excited”.`],[`Cermin membuatmu terbiasa mendengar dan melihat dirimu sendiri berbicara, sehingga rasa canggung berkurang pelan-pelan.`,`Berdiri di depan cermin, pasang timer 2 menit, lalu ceritakan harimu. Jika buntu, ganti dengan kata lain atau lanjut ke kalimat berikutnya.`,`“Today I woke up at six, made breakfast, and then I went to campus.”`],[`Rekaman menunjukkan hal yang tidak terasa saat berbicara: kata yang tidak jelas, jeda panjang, atau “eee” yang terlalu sering. Perkembangan juga lebih mudah terlihat.`,`Rekam 1 menit tiap minggu dengan topik yang sama, misalnya “introduce yourself”. Simpan, lalu bandingkan setelah sebulan.`,`Catat 1 hal yang sudah bagus dan 1 hal yang ingin diperbaiki minggu depan.`],[`Penutur asli jarang mengucapkan kata satu per satu. Mereka memakai potongan frasa yang sudah jadi, sehingga bicaramu terdengar lebih natural dan lancar.`,`Saat menemukan kata baru, catat bersama kalimat pendampingnya. Ucapkan seluruh frasa dengan lantang, bukan hanya kata kuncinya.`,`“look forward to”, “figure out”, “make sense”, “by the way”.`],[`Jika kamu selalu menerjemahkan dari Bahasa Indonesia dulu, bicara jadi lambat. Berpikir langsung dalam Bahasa Inggris melatih respons yang lebih cepat.`,`Mulai dari hal kecil: sebutkan benda di sekitarmu, atau narasikan kegiatanmu dalam hati selama 5 menit tiap hari.`,`“I’m pouring water. The cup is almost full. Now I’m drinking it.”`],[`Menonton membuat kamu terbiasa dengan aksen, kecepatan, dan ungkapan sehari-hari yang jarang ada di buku pelajaran.`,`Pilih serial yang sudah pernah kamu tonton, nyalakan subtitle Inggris, dan catat 3 ungkapan baru tiap episode. Setelah itu coba pakai dalam percakapan.`,`Mulai dari acara ringan seperti sitkom atau vlog harian.`],[`Bicara dengan orang lain melatih spontanitas, sesuatu yang tidak bisa didapat dari belajar sendirian.`,`Ikuti komunitas, cari teman bertukar bahasa, atau gunakan AI sebagai partner latihan setiap hari. Mulai dengan topik ringan seperti hobi atau makanan favorit.`,`“What did you do over the weekend?” adalah pembuka yang aman.`],[`Berbicara terlalu cepat membuat pelafalan berantakan dan pendengar sulit menangkap pesanmu. Pelan dan jelas justru terdengar percaya diri.`,`Beri jeda pendek di antara frasa. Tarik napas sebelum kalimat panjang, dan tekankan kata penting saja.`,`“I think... we should start now.” Jeda kecil itu sama sekali tidak apa-apa.`],[`Otak belajar lebih lama saat ada rasa senang. Mengapresiasi kemajuan kecil menjaga semangat supaya tidak mudah menyerah.`,`Setiap selesai latihan, tulis 1 hal yang berhasil di Diary. Setelah streak 7 hari, beri dirimu hadiah kecil, misalnya makanan favorit atau waktu santai.`,`“Today I spoke English for five minutes without stopping.” Itu kemenangan!`]];
+function tips(){const g=$('tg');g.replaceChildren();T.forEach((t,i)=>{const col=C[i%C.length];const c=el('div','tip');c.id='tip'+i;c.style.setProperty('--c',col);const em=el('div','em',t[0]);em.style.cssText='width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:'+col;c.append(em,el('h3','',t[1]),el('p','',t[2]));const m=el('div','more');[['Kenapa efektif?',A[i][0]],['Cara mencobanya',A[i][1]],['Contoh',A[i][2]]].forEach(x=>{m.append(el('b','f',x[0]),el('p','',x[1]))});c.append(m,el('div','rd','📖 Baca artikel'));c.onclick=()=>{c.classList.toggle('open');c.querySelector('.rd').textContent=c.classList.contains('open')?'✖ Tutup artikel':'📖 Baca artikel'};g.append(c)})}tips();
+$('rt').onclick=()=>{const i=Math.floor(Math.random()*T.length),t=T[i],b=$('tipbox'),c1=C[i%C.length],c2=C[(i+2)%C.length];b.style.display='block';b.style.background='linear-gradient(135deg,'+c1+','+c2+')';b.style.color='#2f4a3a';b.style.textAlign='center';b.replaceChildren();const em=el('div','',t[0]);em.style.cssText='font-size:3.5rem;animation:bob 2s ease-in-out infinite';const rd=el('button','btn ghost','📖 Baca artikelnya');rd.onclick=()=>{const c=$('tip'+i);c.classList.add('open');c.querySelector('.rd').textContent='✖ Tutup artikel';c.scrollIntoView({behavior:'smooth',block:'center'})};b.append(el('div','tag','🎲 Tips untukmu hari ini'),em,el('h3','',t[1]),el('p','',t[2]),rd);b.style.animation='none';void b.offsetWidth;b.style.animation='pop .4s';confetti()};
+
+/* streak */
+function streakInfo(){const a=[...new Set(S.get('days',[]))].sort();let cur=0,d=new Date();if(!a.includes(fmt(d)))d.setDate(d.getDate()-1);while(a.includes(fmt(d))){cur++;d.setDate(d.getDate()-1)}
+let best=0,run=0,prev=null;a.forEach(x=>{const t=new Date(x+'T00:00:00');run=(prev&&Math.round((t-prev)/864e5)===1)?run+1:1;best=Math.max(best,run);prev=t});return{a,cur,best}}
+function markToday(){const a=S.get('days',[]);if(a.includes(today()))return false;a.push(today());S.set('days',a);return true}
+function streak(){const{a,cur,best}=streakInfo();$('sn').textContent=cur;$('sl').textContent=best;$('st').textContent=a.length;
+const done=a.includes(today());$('sbtn').textContent=done?'✅ Sudah dicentang hari ini':'🥕 Aku belajar hari ini!';$('sbtn').disabled=done;$('sbtn').style.opacity=done?.6:1;
+$('sb').textContent=done?'Hebat! Sampai jumpa besok 🐰':cur?'Jangan putus ya, centang hari ini!':'Mulai streak pertamamu hari ini!';
+const box=$('sd');box.replaceChildren();for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=fmt(d);const c=el('div','d'+(a.includes(k)?' hit':'')+(i===0?' today':''),a.includes(k)?'🥕':d.getDate());c.title=k;box.append(c)}home()}
+$('sbtn').onclick=()=>{if(markToday()){confetti();toast('Streak bertambah! 🔥')}streak()};
+
+/* pomodoro */
+const M={focus:[25,'Fokus 🍅'],short:[5,'Istirahat 🌿'],long:[15,'Istirahat panjang 🛋️']};
+let mode='focus',left=25*60,end=null,iv=null;
+const pm=$('pm');Object.entries(M).forEach(([k,v])=>{const b=el('button',k==='focus'?'on':'',v[1]);b.dataset.k=k;b.onclick=()=>{stop();mode=k;left=v[0]*60;pm.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();$('ps').textContent='Siap?'};pm.append(b)});
+function sessions(){const s=S.get('pomo',{d:'',n:0});return s.d===today()?s.n:0}
+function draw(){const tot=M[mode][0]*60;$('pt').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('pc').style.strokeDashoffset=276.46*(1-left/tot);$('pn').textContent=sessions();document.title=(iv?$('pt').textContent+' • ':'')+'Bun!versation'}
+function stop(){clearInterval(iv);iv=null;end=null;$('pgo').textContent='▶ Mulai'}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[660,880,1100].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime+i*.2);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.2+.18);o.start(c.currentTime+i*.2);o.stop(c.currentTime+i*.2+.2)})}catch(e){}}
+function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));draw();if(left<=0){stop();beep();if(mode==='focus'){const n=sessions()+1;S.set('pomo',{d:today(),n});S.set('pend',S.get('pend',0)+M.focus[0]);xr();markToday();streak();confetti();toast('Sesi selesai! Streak hari ini tercentang 🎉');$('ps').textContent='Kerja bagus! Waktunya istirahat.'}else{$('ps').textContent='Istirahat selesai, yuk lanjut!'}left=M[mode][0]*60;draw()}}
+$('pgo').onclick=()=>{if(iv){stop();$('ps').textContent='Dijeda ⏸';$('pgo').textContent='▶ Lanjut';return}end=Date.now()+left*1000;iv=setInterval(tick,250);$('pgo').textContent='⏸ Jeda';$('ps').textContent=mode==='focus'?'Fokus dulu, kelinci menemanimu 🐰':'Santai sejenak 🌿'};
+$('prs').onclick=()=>{stop();left=M[mode][0]*60;draw();$('ps').textContent='Siap fokus?'};
+
+/* diary */
+$('dd').value=today();
+const bDia=(e,x)=>{e.append(el('b','f',x.h||'Tanpa judul'),el('br'),el('small','',x.d+' • '+x.m),el('p','',x.t))};
+function diary(){list('diary',$('dl'),bDia)}
+$('db').onclick=()=>{const t=$('dt').value.trim(),h=$('dh').value.trim();if(!t&&!h)return toast('Tulis sesuatu dulu ya 📝');const a=S.get('diary',[]);a.unshift({d:$('dd').value||today(),m:$('dm').value,h,t});S.set('diary',a);$('dt').value=$('dh').value='';diary();home();confetti();toast('Catatan tersimpan 📓')};
+
+function home(){const i=streakInfo();$('hs').textContent=i.cur;$('hp').textContent=sessions()}
+/* sesi dan statistik */
+const dm=m=>m>=60?Math.floor(m/60)+' j '+(m%60)+' m':m+' m';
+function xr(){const p=S.get('pend',0);$('xp').textContent=p;if(!$('xm').value||$('xm').dataset.auto==='1'){$('xm').value=p||'';$('xm').dataset.auto='1'}
+const a=S.get('ses',[]),by={};a.forEach(s=>by[s.d]=(by[s.d]||0)+s.m);
+const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([fmt(d),d.toLocaleDateString('id-ID',{weekday:'short'}),by[fmt(d)]||0])}
+const tot=a.reduce((s,x)=>s+x.m,0),wk=days.reduce((s,x)=>s+x[2],0),act=days.filter(x=>x[2]).length,best=days.reduce((b,x)=>x[2]>b[2]?x:b,days[0]);
+$('xt').textContent=dm(tot);$('xd').textContent=dm(by[today()]||0);$('xa').textContent=dm(act?Math.round(wk/act):0);$('xb').textContent=best[2]?best[1]:'-';
+const mx=Math.max(30,...days.map(x=>x[2])),c=$('xc');c.replaceChildren();
+days.forEach((x,i)=>{const b=el('div','bar'+(i===6?' today':''));const h=el('i');h.style.height=Math.max(4,x[2]/mx*105)+'px';b.append(el('span','',x[2]||''),h,el('span','',x[1]));c.append(b)});
+const y=new Date();y.setDate(y.getDate()-1);const ty=by[today()]||0,yy=by[fmt(y)]||0;
+$('xi').textContent=!a.length?'Belum ada sesi tersimpan. Selesaikan pomodoro lalu simpan sesimu 🐰':ty>yy?'Hari ini kamu belajar '+(ty-yy)+' menit lebih banyak dari kemarin 🎉':(ty===yy&&ty)?'Sama seperti kemarin, konsisten banget! 💚':ty<yy?'Kemarin '+yy+' menit, hari ini baru '+ty+'. Ayo kejar, kamu pasti bisa! 🥕':'Minggu ini kamu belajar '+dm(wk)+' 🌿';
+list('ses',$('xl'),(e,s)=>{e.append(el('b','f',s.n),document.createTextNode(' '),el('span','pill','⏱ '+dm(s.m)));if(s.k)e.append(document.createTextNode(' '),el('span','pill',s.k));e.append(el('br'),el('small','',new Date(s.d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})))})}
+$('xm').oninput=()=>{$('xm').dataset.auto='0'};
+$('xs').onclick=()=>{const m=Math.round(+$('xm').value);if(!(m>0))return toast('Isi lama belajarnya dulu ya ⏱️');const a=S.get('ses',[]);const nm=$('xn').value.trim()||('Sesi '+(a.filter(s=>s.d===today()).length+1));a.unshift({n:nm,m,k:$('xk').value.trim(),d:today()});S.set('ses',a);S.set('pend',Math.max(0,S.get('pend',0)-m));$('xn').value=$('xk').value='';$('xm').value='';$('xm').dataset.auto='1';markToday();xr();streak();confetti();toast('Sesi tersimpan! 📊')};
+/* fun stuff */
+function confetti(){const e=['🥕','✨','💚','🌸','⭐','🐰'];for(let i=0;i<26;i++){const s=el('span','cf',e[i%e.length]);s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.5+'s';s.style.fontSize=(1+Math.random()*1.2)+'rem';document.body.append(s);setTimeout(()=>s.remove(),2600)}}
+const fl=$('fl');['🥕','🌿','✨','💚','🌸','⭐','🍀','🥕','🌼','✨'].forEach((e,i)=>{const s=el('span','',e);s.style.left=(i*10+Math.random()*8)+'vw';s.style.animationDuration=(18+Math.random()*16)+'s';s.style.animationDelay=(-Math.random()*20)+'s';fl.append(s)});
+const say=['Hop hop! Semangat belajar! 🥕','Satu kalimat Inggris hari ini yuk!','Aku bangga sama kamu 💚','Salah itu tidak apa-apa, aku juga sering ✨','Minum dulu, lalu lanjut speaking 🍵','Nyam, aku mau wortel 🥕','Hello! How are you today? 🐰','Istirahat 5 menit juga penting lho 🌿'];
+let si=0;function talk(){$('bub').textContent=say[si++%say.length]}
+$('mas').onclick=()=>{const m=$('mas');m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');talk();if(si%4===0)confetti()};
+setInterval(talk,20000);xr();
+streak();diary();draw();home();
+</script>
+</body>
+</html>
